@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Symulacja – F-16 / Su-24 / AWACS / MiG-31</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+
+<body>
+
+<div id="hud">
+    <div id="unitBox">
+        <div class="hud-title">UNIT STATUS</div>
+        <div id="hud-callsign">CALLSIGN: ---</div>
+        <div id="hud-alt">ALT: --- ft</div>
+        <div id="hud-speed">SPD: --- kt</div>
+        <div id="hud-fuel">FUEL: ---</div>
+        <div id="hud-weapons">ARM: ---</div>
+        <div id="hud-mgrs">MGRS: ---</div>
+    </div>
+
+    <div id="timeBox">
+        <div class="hud-title">MISSION TIME</div>
+        <div id="hud-time">00:00:00</div>
+        <div id="hud-timefactor">(×1)</div>
+    </div>
+
+    <div id="controls">
+        <label>Engine Power</label>
+        <input type="range" id="engine" min="0" max="10" value="5">
+
+        <label>Time ×</label>
+        <select id="timeFactor">
+            <option value="1">1×</option>
+            <option value="5">5×</option>
+            <option value="10">10×</option>
+            <option value="25">25×</option>
+        </select>
+
+        <button id="fireBtn" disabled>FIRE</button>
+    </div>
+</div>
+
+<div id="messages"></div>
+<div id="map"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mgrs/1.0.0/mgrs.min.js"></script>
+
+<script src="js/helpers.js"></script>
+<script src="js/units.js"></script>
+<script src="js/classes.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
